@@ -1013,8 +1013,20 @@ documentation).
 #+begin_src emacs-lisp
   (use-package forge
     :after magit
+    :general
+    ;; Same SPC -> M-SPC remap as magit, so the leader works in forge buffers
+    ;; regardless of state. Forge post buffers are left alone so SPC still types spaces.
+    (:keymaps '(forge-topic-mode-map forge-topics-mode-map forge-notifications-mode-map forge-repository-list-mode-map)
+              "SPC" nil
+              "SPC" (general-key calum/leader-non-normal))
     :config
     (setq forge-owned-accounts '(("rynoV") nil))
+    ;; Start forge buffers in emacs state rather than evil normal state
+    (dolist (mode '(forge-topic-mode forge-topics-mode forge-notifications-mode
+                    forge-repository-list-mode))
+      (evil-set-initial-state mode 'emacs))
+    ;; Forge post buffers are for writing, so start them in insert state
+    (evil-set-initial-state 'forge-post-mode 'insert)
     ;; forge-post-mode-hook turns on flyspell, which can hang emacs if flyspell is not set up correctly
     (with-eval-after-load 'forge-post
       (remove-hook 'forge-post-mode-hook 'turn-on-flyspell)))
