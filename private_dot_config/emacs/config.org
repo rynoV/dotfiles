@@ -1014,7 +1014,10 @@ documentation).
   (use-package forge
     :after magit
     :config
-    (setq forge-owned-accounts '(("rynoV") nil)))
+    (setq forge-owned-accounts '(("rynoV") nil))
+    ;; forge-post-mode-hook turns on flyspell, which can hang emacs if flyspell is not set up correctly
+    (with-eval-after-load 'forge-post
+      (remove-hook 'forge-post-mode-hook 'turn-on-flyspell)))
 #+end_src
 
 ** Text editing
