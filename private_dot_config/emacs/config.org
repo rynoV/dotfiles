@@ -1019,8 +1019,11 @@ documentation).
     (:keymaps '(forge-topic-mode-map forge-topics-mode-map forge-notifications-mode-map forge-repository-list-mode-map)
               "SPC" nil
               "SPC" (general-key calum/leader-non-normal))
+    :custom
+    (forge-owned-accounts '(("rynoV") ("Auspice-Capital")))
+    ;; Default new pull requests to drafts
+    (forge--buffer-draft-p t)
     :config
-    (setq forge-owned-accounts '(("rynoV") nil))
     ;; Start forge buffers in emacs state rather than evil normal state
     (dolist (mode '(forge-topic-mode forge-topics-mode forge-notifications-mode
                     forge-repository-list-mode))
