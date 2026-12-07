@@ -1012,7 +1012,7 @@ to have been properly filled with the Github key (see the forge
 documentation).
 #+begin_src emacs-lisp
   (use-package forge
-    :after magit
+    :after (magit evil)
     :general
     ;; Same SPC -> M-SPC remap as magit, so the leader works in forge buffers
     ;; regardless of state. Forge post buffers are left alone so SPC still types spaces.
