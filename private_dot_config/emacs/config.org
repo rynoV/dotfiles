@@ -1010,6 +1010,7 @@ file (a package-lock.json)
 [[https://magit.vc/manual/forge/index.html#Top][Forge]] for Github integration in Magit. Expects the ~~/.authinfo~ file
 to have been properly filled with the Github key (see the forge
 documentation).
+
 #+begin_src emacs-lisp
   (use-package forge
     :after (magit evil)
@@ -1159,7 +1160,10 @@ IPhone. This requires [[https://rclone.org/docs/][rclone]] to be setup with a Dr
 #+end_src
 
 #+begin_src emacs-lisp
-(use-package all-the-icons)
+;; Loaded before the org config, which calls its lookup functions
+(use-package nerd-icons
+  :custom
+  (nerd-icons-font-family "CommitMono Nerd Font"))
 #+end_src
 
 #+BEGIN_SRC emacs-lisp :tangle yes :noweb yes
@@ -1539,13 +1543,13 @@ See [[https://www.nordtheme.com/docs/colors-and-palettes]] for colours.
 (org-agenda-todo-list-sublevels nil)
 ;; Show icons instead of category names in agenda prefix
 (org-agenda-category-icon-alist
- `(("auspice" ,(list (all-the-icons-material "work" :height 1.2)) nil nil :ascent center)
-   ("calum" ,(list (all-the-icons-material "home" :height 1.2)) nil nil :ascent center)
-   ("inbox" ,(list (all-the-icons-material "inbox" :height 1.2)) nil nil :ascent center)
-   ("organizer" ,(list (all-the-icons-fileicon "org" :height 1.2)) nil nil :ascent center)
-   ("finances" ,(list (all-the-icons-material "attach_money" :height 1.2)) nil nil :ascent center)
-   ("Anniversary" ,(list (all-the-icons-material "cake" :height 1.2)) nil nil :ascent center)
-   ("Holiday" ,(list (all-the-icons-material "event" :height 1.2)) nil nil :ascent center)
+ `(("auspice" ,(list (nerd-icons-mdicon "nf-md-briefcase")) nil nil :ascent center)
+   ("calum" ,(list (nerd-icons-mdicon "nf-md-home")) nil nil :ascent center)
+   ("inbox" ,(list (nerd-icons-mdicon "nf-md-inbox")) nil nil :ascent center)
+   ("organizer" ,(list (nerd-icons-sucicon "nf-custom-orgmode")) nil nil :ascent center)
+   ("finances" ,(list (nerd-icons-mdicon "nf-md-currency_usd")) nil nil :ascent center)
+   ("Anniversary" ,(list (nerd-icons-mdicon "nf-md-cake")) nil nil :ascent center)
+   ("Holiday" ,(list (nerd-icons-mdicon "nf-md-calendar")) nil nil :ascent center)
    ))
 (org-agenda-prefix-format
  '((agenda . " %i %?-12t% s")
@@ -1815,6 +1819,11 @@ Config from https://github.com/minad/org-modern
   (org-hide-emphasis-markers t)
   (org-agenda-tags-column 0)
   (org-agenda-block-separator ?─)
+  ;; Nerd Font glyphs (CommitMono NF); \N{U+XXXX} is Emacs' codepoint escape
+  (org-modern-checkbox
+   `((?X . ,(nerd-icons-mdicon "nf-md-checkbox_marked" :face 'default))
+     (?- . ,(propertize (concat (nerd-icons-mdicon "nf-md-checkbox_blank_outline") "–") 'face 'default 'composition '((2))))
+     (?\s . ,(nerd-icons-mdicon "nf-md-checkbox_blank_outline" :face 'default))))
   :config
   (modify-all-frames-parameters
    '((right-divider-width . 0)
@@ -2890,20 +2899,15 @@ https://github.com/minad/corfu/wiki
   )
 #+end_src
 *** Icons
-https://github.com/iyefrat/all-the-icons-completion/
+https://github.com/rainstormstudio/nerd-icons.el (configured at the top of the file so other config can use the icons)
+https://github.com/rainstormstudio/nerd-icons-completion
 
 #+begin_src emacs-lisp
-(use-package all-the-icons
+(use-package nerd-icons-completion
+  :after nerd-icons
   :config
-  (add-to-list 'all-the-icons-extension-icon-alist
-               '("purs" all-the-icons-fileicon "purescript" :v-adjust 0.0 :height 1.0))
-  )
-
-(use-package all-the-icons-completion
-  :after all-the-icons
-  :config
-  (all-the-icons-completion-mode)
-  (add-hook 'marginalia-mode-hook #'all-the-icons-completion-marginalia-setup))
+  (nerd-icons-completion-mode)
+  (add-hook 'marginalia-mode-hook #'nerd-icons-completion-marginalia-setup))
 #+end_src
 ** Programming Languages/Tools
 *** Lisp
