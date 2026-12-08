@@ -1033,7 +1033,11 @@ documentation).
     (evil-set-initial-state 'forge-post-mode 'insert)
     ;; forge-post-mode-hook turns on flyspell, which can hang emacs if flyspell is not set up correctly
     (with-eval-after-load 'forge-post
-      (remove-hook 'forge-post-mode-hook 'turn-on-flyspell)))
+      (remove-hook 'forge-post-mode-hook 'turn-on-flyspell))
+    ;; forge names its sections by heading (since f09d222), so the jumpers
+    ;; must match on the heading rather than on a nil value.
+    (magit-define-section-jumper forge-jump-to-issues "Issues" issues "Issues")
+    (magit-define-section-jumper forge-jump-to-pullreqs "Pull requests" pullreqs "Pull requests"))
 #+end_src
 
 ** Text editing
